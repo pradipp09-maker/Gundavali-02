@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "1.0",
+  "project": {
+    "id": "GP-MH-THN-BHW-GUNDAVALI-001",
+    "name": "Gundavali Gram Panchayat Website",
+    "createdAt": "2026-12-24T04:48:55-08:00",
+    "status": "BUILD_READY_AWAITING_SUPABASE_AND_CLIENT_DATA",
+    "currentStage": "Stage 4-5 Complete - Ready for Supabase Connection & Stage 1 Data Intake",
+    "infrastructureStatus": "SQL_SCHEMA_READY_AWAITING_PROVISION",
+    "developmentStatus": "CORE_PORTAL_AND_ADMIN_BUILT",
+    "isolationPolicy": "STRICT_SINGLE_CLIENT_PROJECT",
+    "owner": {
+      "agency": "Website Development Agency",
+      "workspaceAccountEmail": "pradipp09@gmail.com",
+      "officialClientSignatory": null,
+      "contactPersonName": null,
+      "contactPhone": null,
+      "contactEmail": null
+    }
+  },
+  "client": {
+    "type": "Gram Panchayat",
+    "nameEn": "Gundavali",
+    "nameMr": null,
+    "taluka": "Bhiwandi",
+    "district": "Thane",
+    "state": "Maharashtra",
+    "lgdCode": null,
+    "censusCode": null,
+    "pinCode": null,
+    "officeAddressEn": null,
+    "officeAddressMr": null,
+    "existingWebsiteUrl": null
+  },
+  "duplicateCheck": {
+    "checkedScope": "current_workspace_only",
+    "checkedAt": "2026-12-24T04:49:15-08:00",
+    "result": "NO_DUPLICATE_FOUND",
+    "notes": "No prior project record or client references for Gundavali (or any other Gram Panchayat) were found in this workspace. External systems (agency tracker, GitHub org, Supabase projects) cannot be queried from this workspace and must be confirmed manually before infrastructure creation."
+  },
+  "availableOfficialInformation": [],
+  "availableAssets": {
+    "clientPhotographs": [],
+    "clientPdfDocuments": [],
+    "referenceFilesOnly": [
+      {
+        "path": "/public/assets/aistudio/Master_rules_72051a5a.pdf",
+        "category": "agency_governance_rules",
+        "notes": "Master Development Prompt and Strict Rules v1.0 (4 pages; cuts off at end of Section 5). Not Gundavali official content."
+      },
+      {
+        "path": "/public/assets/aistudio/meripanchayat.gov.in___1__9c71dd1b.png",
+        "category": "ui_design_reference_only",
+        "notes": "Visual layout reference only (Meri Panchayat portal). Not Gundavali official media or branding."
+      }
+    ]
+  },
+  "approvedWebsiteStructure": {
+    "homepage": "Homepage",
+    "publicInformationPages": [
+      "About Gram Panchayat",
+      "Village Profile",
+      "Wards",
+      "Elected Members",
+      "Staff and Employees",
+      "Photo Gallery",
+      "Notices and Announcements",
+      "Development Works",
+      "Contact Us"
+    ],
+    "prohibitedModules": [
+      "Tax Management",
+      "Tender Management",
+      "Scheme Beneficiary Management",
+      "Budget Management",
+      "Certificate Management",
+      "Grievance Management",
+      "Unnecessary technical modules"
+    ]
+  },
+  "missingInformation": {
+    "identityAndOwnership": [
+      "Official Gram Panchayat name in Marathi (verified from official letterhead/seal/documents)",
+      "Existing website URL (or explicit confirmation that none exists)",
+      "Official client signatory / project owner contact details (name, designation, phone, email)",
+      "LGD code, Census code, and PIN code",
+      "Official Gram Panchayat logo/emblem (high-resolution)"
+    ],
+    "governanceAndApprovalDecisions": [
+      "Complete/untruncated Master Rules PDF (if sections beyond Page 4 exist)",
+      "Database/backend choice (isolated Supabase vs. Cloud SQL / Firebase)",
+      "Default language (Marathi vs. English) and missing-translation fallback rule",
+      "Admin role structure and Draft vs. Publish workflow",
+      "Allowed fields for Development Works (excluding Budget Management)",
+      "AI tool scope (development/intake only vs. live Admin extraction/translation)"
+    ],
+    "pageContentAndOfficialMedia": [
+      "About Gram Panchayat: official history, overview, establishment info, key office bearers message (Mr/En)",
+      "Village Profile: area, population, households, literacy, water/sanitation/schools/health facilities, verified census/official source data",
+      "Wards: ward numbers, names/localities, boundaries/coverage, reservation categories, seat counts",
+      "Elected Members: Sarpanch, Upasarpanch, ward members (names in Mr/En, designations, wards, tenure dates, official contacts, verified photographs)",
+      "Staff and Employees: Gram Sevak / Village Development Officer and staff roster (names, designations, official contacts, office timings, verified photographs if approved)",
+      "Photo Gallery: verified village/office/event photographs with captions, dates, and categories",
+      "Notices and Announcements: current notices, Gram Sabha schedules, circulars, dates, and official signed PDF attachments",
+      "Development Works: verified ongoing/completed works (title, ward, category, status, year, agency, before/after photos, completion PDFs — no Budget Management module)",
+      "Contact Us: official office address (Mr/En), office hours, official phone numbers, official email, and verified map coordinates/link (if desired)"
+    ]
+  },
+  "resources": {
+    "githubRepository": null,
+    "supabaseProject": null,
+    "storageBucket": null,
+    "deploymentUrl": null,
+    "handoverReportPath": null
+  }
+}

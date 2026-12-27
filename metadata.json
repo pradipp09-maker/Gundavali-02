@@ -1,0 +1,6 @@
+{
+  "name": "Gundavali Gram Panchayat",
+  "description": "Official bilingual (Marathi & English) public information portal and Admin CMS for Gundavali Gram Panchayat, Taluka Bhiwandi, District Thane, Maharashtra.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
