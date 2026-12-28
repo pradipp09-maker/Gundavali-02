@@ -58,10 +58,14 @@ export function DevelopmentWorksPage() {
             {filtered.length === 0 ? (
               <EmptyStateCard />
             ) : (
-              <div className="space-y-5">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
                 {filtered.map((work) => {
                   const pdfHref = safeUrl(work.pdf_url);
-                  const hasPhotos = Boolean(safeUrl(work.before_photo_url) || safeUrl(work.after_photo_url));
+                  const beforeSrc = safeUrl(work.before_photo_url);
+                  const afterSrc = safeUrl(work.after_photo_url);
+                  const photoCount = (beforeSrc ? 1 : 0) + (afterSrc ? 1 : 0);
+                  // Only label photos "Before"/"After" when there is a real pair to compare.
+                  const showPhotoCaptions = photoCount > 1;
                   return (
                     <article key={work.id} className="gp-card gp-card-interactive p-6">
                       <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
@@ -127,9 +131,13 @@ export function DevelopmentWorksPage() {
                         )}
                       </div>
 
-                      {hasPhotos && (
-                        <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                          {safeUrl(work.before_photo_url) && (
+                      {photoCount > 0 && (
+                        <div
+                          className={`mt-5 grid grid-cols-1 gap-4 ${
+                            photoCount > 1 ? 'sm:grid-cols-2' : 'sm:max-w-xl'
+                          }`}
+                        >
+                          {beforeSrc && (
                             <div>
                               <ImageSlot
                                 src={work.before_photo_url}
@@ -137,10 +145,12 @@ export function DevelopmentWorksPage() {
                                 aspect="landscape"
                                 className="rounded"
                               />
-                              <p className="mt-1.5 text-xs text-slate-500">{t.common.beforePhoto}</p>
+                              {showPhotoCaptions && (
+                                <p className="mt-1.5 text-xs text-slate-500">{t.common.beforePhoto}</p>
+                              )}
                             </div>
                           )}
-                          {safeUrl(work.after_photo_url) && (
+                          {afterSrc && (
                             <div>
                               <ImageSlot
                                 src={work.after_photo_url}
@@ -148,7 +158,9 @@ export function DevelopmentWorksPage() {
                                 aspect="landscape"
                                 className="rounded"
                               />
-                              <p className="mt-1.5 text-xs text-slate-500">{t.common.afterPhoto}</p>
+                              {showPhotoCaptions && (
+                                <p className="mt-1.5 text-xs text-slate-500">{t.common.afterPhoto}</p>
+                              )}
                             </div>
                           )}
                         </div>
