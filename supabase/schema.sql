@@ -83,6 +83,7 @@ create table if not exists public.site_settings (
   taluka text not null default 'Bhiwandi',
   district text not null default 'Thane',
   state text not null default 'Maharashtra',
+  establishment_date text,
   lgd_code text,
   census_code text,
   pin_code text,
@@ -116,6 +117,10 @@ create table if not exists public.site_settings (
   phone_secondary text,
   official_email text,
   map_url text,
+  facebook_url text,
+  twitter_url text,
+  instagram_url text,
+  youtube_url text,
   updated_at timestamptz not null default now(),
   updated_by uuid references auth.users(id)
 );
@@ -151,6 +156,7 @@ create table if not exists public.wards (
   ward_number int not null unique,
   name_en text not null,
   name_mr text,
+  population int,
   area_description_en text,
   area_description_mr text,
   reservation_category_en text,

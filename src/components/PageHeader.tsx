@@ -14,8 +14,12 @@ export function PageHeader({ title, description, sectionLabel }: PageHeaderProps
   const t = COPY[language].nav;
 
   return (
-    <div className="bg-white border-b border-slate-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="bg-white border-b border-slate-200 relative overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#0F2B5B] via-[#1B6B3A] to-[#C98A18] opacity-80"
+      />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9 gp-animate-in">
         <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-slate-500 mb-3">
           <Link to="/" className="hover:text-[#0F2B5B] transition-colors">
             {t.home}

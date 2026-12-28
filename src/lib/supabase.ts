@@ -23,6 +23,49 @@ export const supabase: SupabaseClient | null = hasRealConfig
     })
   : null;
 
+// Optional Cloudinary unsigned image upload configuration (NO API secret ever lives in client code).
+const cloudinaryCloudName = (import.meta.env.VITE_CLOUDINARY_CLOUD_NAME as string | undefined)?.trim() ?? '';
+const cloudinaryUploadPreset = (import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET as string | undefined)?.trim() ?? '';
+const rawVillageSlug = ((import.meta.env.VITE_CLOUDINARY_VILLAGE_SLUG as string | undefined)?.trim() ?? '').toLowerCase();
+const CLOUDINARY_ID_PATTERN = /^[a-zA-Z0-9_-]+$/;
+const VILLAGE_SLUG_PATTERN = /^[a-z0-9-]+$/;
+
+export const CLOUDINARY_VILLAGE_SLUG =
+  rawVillageSlug.length > 0 && VILLAGE_SLUG_PATTERN.test(rawVillageSlug)
+    ? rawVillageSlug
+    : 'gundavali';
+
+export const isCloudinaryConfigured =
+  cloudinaryCloudName.length > 0 &&
+  cloudinaryUploadPreset.length > 0 &&
+  !cloudinaryCloudName.includes('YOUR_CLOUDINARY') &&
+  !cloudinaryUploadPreset.includes('YOUR_UNSIGNED') &&
+  CLOUDINARY_ID_PATTERN.test(cloudinaryCloudName) &&
+  CLOUDINARY_ID_PATTERN.test(cloudinaryUploadPreset);
+
+export const CLOUDINARY_STORAGE_PREFIX = 'cloudinary:' as const;
+
+export function isCloudinaryPath(storagePath: string | null | undefined): boolean {
+  return Boolean(storagePath && storagePath.startsWith(CLOUDINARY_STORAGE_PREFIX));
+}
+
+export function getCloudinaryFolder(
+  folder: 'gallery' | 'members' | 'staff' | 'works' | 'branding',
+  galleryCategory?: string
+): string {
+  let section: string = folder;
+  if (folder === 'works') {
+    section = 'development-works';
+  } else if (folder === 'gallery') {
+    if (galleryCategory === 'events') section = 'events';
+    else if (galleryCategory === 'development') section = 'development-works';
+    else section = 'gallery';
+  }
+  return `gram-panchayats/${CLOUDINARY_VILLAGE_SLUG}/${section}`;
+}
+
+
+
 export const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'] as const;
 export const ALLOWED_PDF_TYPES = ['application/pdf'] as const;
 export const MAX_IMAGE_BYTES = 5 * 1024 * 1024; // 5 MB
@@ -152,25 +195,71 @@ export async function compressImageIfRequested(
   }
 }
 
+async function uploadImageToCloudinary(params: {
+  folder: 'gallery' | 'members' | 'staff' | 'works' | 'branding';
+  galleryCategory?: string;
+  blob: Blob;
+  originalName: string;
+}): Promise<{ publicUrl: string; storagePath: string }> {
+  const endpoint = `https://api.cloudinary.com/v1_1/${encodeURIComponent(cloudinaryCloudName)}/image/upload`;
+  const targetFolder = getCloudinaryFolder(params.folder, params.galleryCategory);
+  const formData = new FormData();
+  formData.append('file', params.blob, params.originalName);
+  formData.append('upload_preset', cloudinaryUploadPreset);
+  // Set both folder (Fixed Folder mode) and asset_folder (Dynamic Folder mode)
+  formData.append('folder', targetFolder);
+  formData.append('asset_folder', targetFolder);
+
+  const response = await fetch(endpoint, {
+    method: 'POST',
+    body: formData,
+  });
+
+  if (!response.ok) {
+    let message = `Cloudinary upload failed (${response.status}).`;
+    try {
+      const errBody = (await response.json()) as { error?: { message?: string } };
+      if (errBody?.error?.message) {
+        message = errBody.error.message;
+      }
+    } catch {
+      // keep default message
+    }
+    throw new Error(message);
+  }
+
+  const data = (await response.json()) as { secure_url?: unknown; public_id?: unknown };
+  const secureUrl = typeof data.secure_url === 'string' ? safeUrl(data.secure_url) : null;
+  if (!secureUrl || !secureUrl.startsWith('https://')) {
+    throw new Error('Cloudinary did not return a valid HTTPS image URL.');
+  }
+
+  const publicId = typeof data.public_id === 'string' ? data.public_id : '';
+  return {
+    publicUrl: secureUrl,
+    storagePath: `${CLOUDINARY_STORAGE_PREFIX}${publicId}`,
+  };
+}
+
 export async function uploadClientAsset(params: {
   folder: 'gallery' | 'members' | 'staff' | 'notices' | 'works' | 'documents' | 'branding';
+  galleryCategory?: string;
   file: Blob;
   originalName: string;
   compress?: boolean;
 }): Promise<{ publicUrl: string; storagePath: string }> {
-  if (!supabase) {
-    throw new Error('Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to connect storage.');
-  }
   const check = validateUploadFile(params.file, params.originalName);
   if (!check.ok) {
     throw new Error(check.error || 'Invalid file.');
   }
 
+  const isImage = (ALLOWED_IMAGE_TYPES as readonly string[]).includes(check.mime);
+
   let uploadBlob: Blob = params.file;
   let uploadMime = check.mime;
   let uploadExt = check.ext;
 
-  if (params.compress && (ALLOWED_IMAGE_TYPES as readonly string[]).includes(check.mime)) {
+  if (params.compress && isImage) {
     const compressed = await compressImageIfRequested(params.file, check.mime);
     uploadBlob = compressed.blob;
     uploadMime = compressed.mime;
@@ -178,6 +267,28 @@ export async function uploadClientAsset(params: {
   }
 
   const safeFolder = params.folder;
+  const isImageFolder =
+    safeFolder === 'gallery' ||
+    safeFolder === 'members' ||
+    safeFolder === 'staff' ||
+    safeFolder === 'works' ||
+    safeFolder === 'branding';
+
+  // Route images to Cloudinary when configured (unsigned preset only). PDFs always remain on Supabase Storage.
+  if (isImage && isImageFolder && isCloudinaryConfigured) {
+    const safeFilename = params.originalName.replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 80) || `upload.${uploadExt}`;
+    return uploadImageToCloudinary({
+      folder: safeFolder,
+      galleryCategory: params.galleryCategory,
+      blob: uploadBlob,
+      originalName: safeFilename,
+    });
+  }
+
+  if (!supabase) {
+    throw new Error('Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to connect storage.');
+  }
+
   const uniqueId =
     typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
       ? crypto.randomUUID()
@@ -199,3 +310,4 @@ export async function uploadClientAsset(params: {
   const { data } = supabase.storage.from(STORAGE_BUCKET).getPublicUrl(storagePath);
   return { publicUrl: data.publicUrl, storagePath };
 }
+

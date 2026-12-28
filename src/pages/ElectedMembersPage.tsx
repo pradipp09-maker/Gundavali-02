@@ -71,7 +71,7 @@ export function ElectedMembersPage() {
               {filtered.map((member) => (
                 <article
                   key={member.id}
-                  className="bg-white border border-slate-200 rounded-md overflow-hidden flex flex-col"
+                  className="gp-card gp-card-interactive overflow-hidden flex flex-col"
                 >
                   <ImageSlot
                     src={member.photo_url}
@@ -88,6 +88,12 @@ export function ElectedMembersPage() {
                       <h2 className="mt-1 text-base font-bold text-slate-900">
                         {localizedText(language, member.name_en, member.name_mr)}
                       </h2>
+                      {language === 'en' && member.name_mr && (
+                        <p className="text-xs text-slate-500 mt-0.5">{member.name_mr}</p>
+                      )}
+                      {language === 'mr' && member.name_en && (
+                        <p className="text-xs text-slate-500 mt-0.5">{member.name_en}</p>
+                      )}
                       <div className="mt-2 space-y-1 text-xs text-slate-600">
                         {member.ward_number != null && (
                           <p className="tabular-nums">

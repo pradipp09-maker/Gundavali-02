@@ -57,7 +57,7 @@ export function AdminLoginPage() {
   return (
     <div className="min-h-screen bg-[#F4F6F9] flex flex-col">
       <div className="gp-tricolor-strip w-full" aria-hidden="true" />
-      <header className="bg-white border-b border-slate-200 px-4 sm:px-6 py-4">
+      <header className="bg-white border-b border-slate-200 px-4 sm:px-6 py-3.5 shadow-[0_1px_6px_rgba(15,43,91,0.05)]">
         <div className="max-w-5xl mx-auto flex items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-3">
             <CivicEmblem logoUrl={settings.logo_url} size="sm" />
@@ -70,7 +70,7 @@ export function AdminLoginPage() {
           </Link>
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-[#0F2B5B]"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-[#0F2B5B] transition-colors"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             Back to website
@@ -78,7 +78,7 @@ export function AdminLoginPage() {
         </div>
       </header>
 
-      <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-10">
+      <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-10 gp-animate-in">
         {!supabaseReady ? (
           <div className="space-y-6">
             <div className="bg-white border border-slate-200 rounded-md p-6 sm:p-8">

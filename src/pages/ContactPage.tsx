@@ -26,9 +26,11 @@ export function ContactPage() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-white border border-slate-200 rounded-md p-6 space-y-5">
+          <div className="gp-card p-6 space-y-5">
             <div className="flex items-start gap-3.5">
-              <MapPin className="h-5 w-5 text-[#0F2B5B] shrink-0 mt-0.5" aria-hidden="true" />
+              <div className="h-10 w-10 rounded-lg bg-slate-100 text-[#0F2B5B] flex items-center justify-center shrink-0">
+                <MapPin className="h-5 w-5" aria-hidden="true" />
+              </div>
               <div>
                 <h2 className="text-sm font-semibold text-slate-900">{t.common.address}</h2>
                 <p className="mt-1 text-sm text-slate-700 leading-relaxed">
@@ -43,7 +45,9 @@ export function ContactPage() {
             </div>
 
             <div className="flex items-start gap-3.5 border-t border-slate-100 pt-5">
-              <Clock className="h-5 w-5 text-[#1B6B3A] shrink-0 mt-0.5" aria-hidden="true" />
+              <div className="h-10 w-10 rounded-lg bg-emerald-50 text-[#1B6B3A] flex items-center justify-center shrink-0">
+                <Clock className="h-5 w-5" aria-hidden="true" />
+              </div>
               <div>
                 <h2 className="text-sm font-semibold text-slate-900">{t.common.officeHours}</h2>
                 <p className="mt-1 text-sm text-slate-700">{hours || t.common.notProvided}</p>
@@ -51,27 +55,50 @@ export function ContactPage() {
             </div>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-md p-6 space-y-5">
+          <div className="gp-card p-6 space-y-5">
             <div className="flex items-start gap-3.5">
-              <Phone className="h-5 w-5 text-[#0F2B5B] shrink-0 mt-0.5" aria-hidden="true" />
+              <div className="h-10 w-10 rounded-lg bg-slate-100 text-[#0F2B5B] flex items-center justify-center shrink-0">
+                <Phone className="h-5 w-5" aria-hidden="true" />
+              </div>
               <div>
                 <h2 className="text-sm font-semibold text-slate-900">{t.common.phone}</h2>
-                <p className="mt-1 text-sm text-slate-700 tabular-nums">
-                  {settings.phone_primary || t.common.notProvided}
-                </p>
+                {settings.phone_primary ? (
+                  <a
+                    href={`tel:${settings.phone_primary}`}
+                    className="mt-1 inline-block text-sm font-medium text-[#0F2B5B] hover:underline tabular-nums"
+                  >
+                    {settings.phone_primary}
+                  </a>
+                ) : (
+                  <p className="mt-1 text-sm text-slate-700">{t.common.notProvided}</p>
+                )}
                 {settings.phone_secondary && (
-                  <p className="mt-0.5 text-sm text-slate-700 tabular-nums">{settings.phone_secondary}</p>
+                  <a
+                    href={`tel:${settings.phone_secondary}`}
+                    className="block mt-0.5 text-sm text-[#0F2B5B] hover:underline tabular-nums"
+                  >
+                    {settings.phone_secondary}
+                  </a>
                 )}
               </div>
             </div>
 
             <div className="flex items-start gap-3.5 border-t border-slate-100 pt-5">
-              <Mail className="h-5 w-5 text-[#1B6B3A] shrink-0 mt-0.5" aria-hidden="true" />
+              <div className="h-10 w-10 rounded-lg bg-emerald-50 text-[#1B6B3A] flex items-center justify-center shrink-0">
+                <Mail className="h-5 w-5" aria-hidden="true" />
+              </div>
               <div>
                 <h2 className="text-sm font-semibold text-slate-900">{t.common.email}</h2>
-                <p className="mt-1 text-sm text-slate-700 break-all">
-                  {settings.official_email || t.common.notProvided}
-                </p>
+                {settings.official_email ? (
+                  <a
+                    href={`mailto:${settings.official_email}`}
+                    className="mt-1 inline-block text-sm font-medium text-[#0F2B5B] hover:underline break-all"
+                  >
+                    {settings.official_email}
+                  </a>
+                ) : (
+                  <p className="mt-1 text-sm text-slate-700">{t.common.notProvided}</p>
+                )}
               </div>
             </div>
 

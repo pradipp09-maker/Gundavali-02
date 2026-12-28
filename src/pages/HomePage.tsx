@@ -21,6 +21,9 @@ import {
 } from '../lib/i18n';
 import { safeUrl } from '../lib/supabase';
 import { ImageSlot } from '../components/ImageSlot';
+import { Reveal } from '../components/Reveal';
+import { AnimatedNumber } from '../components/AnimatedNumber';
+import { CivicEmblem } from '../components/CivicEmblem';
 
 export function HomePage() {
   const { language, settings, wards, members, staff, gallery, notices, works } = useApp();
@@ -61,7 +64,7 @@ export function HomePage() {
       to: '/elected-members',
       icon: Users,
       title: t.nav.electedMembers,
-      desc: language === 'mr' ? 'सरपंच, उपसरपंच व सर्व प्रभाग सदस्य' : 'Directory of Sarpanch, Upasarpanch, and ward members.',
+      desc: language === 'mr' ? 'प्रशासक, सरपंच व सर्व प्रभाग सदस्य' : 'Directory of Prashasak, office bearers, and ward members.',
       tone: 'text-[#0F2B5B] bg-slate-100',
     },
     {
@@ -93,21 +96,21 @@ export function HomePage() {
       to: '/wards',
       icon: Building2,
       title: language === 'mr' ? 'प्रभाग / वॉर्ड' : 'Wards',
-      desc: language === 'mr' ? 'प्रभाग रचना, परिसर व आरक्षण माहिती' : 'Ward boundaries, coverage areas, and seat structure.',
+      desc: language === 'mr' ? 'प्रभाग रचना, लोकसंख्या व आरक्षण माहिती' : 'Ward boundaries, population, and seat structure.',
     },
     {
       num: '04',
       to: '/elected-members',
       icon: Users,
       title: language === 'mr' ? 'लोकप्रतिनिधी' : 'Elected Members',
-      desc: language === 'mr' ? 'सरपंच, उपसरपंच व निवडून आलेले सदस्य' : 'Current elected representatives and tenure records.',
+      desc: language === 'mr' ? 'प्रशासक व निवडून आलेले सदस्य' : 'Prashasak and elected representatives directory.',
     },
     {
       num: '05',
       to: '/staff',
       icon: UserCheck,
       title: language === 'mr' ? 'कर्मचारी वृंद' : 'Staff and Employees',
-      desc: language === 'mr' ? 'ग्रामसेवक व कार्यालयीन कर्मचारी माहिती' : 'Gram Sevak and Panchayat office staff directory.',
+      desc: language === 'mr' ? 'ग्रामपंचायत अधिकारी व कर्मचारी यादी' : 'Gram Panchayat Adhikari and staff directory.',
     },
     {
       num: '06',
@@ -134,79 +137,96 @@ export function HomePage() {
 
   const metrics = [
     { label: t.home.metricWards, value: pubWards.length },
-    { label: t.home.metricMembers, value: pubMembers.length },
+    { label: language === 'mr' ? 'एकूण लोकसंख्या' : 'Total Population', value: settings.population_total ?? 0 },
     { label: t.home.metricStaff, value: pubStaff.length },
     { label: t.home.metricWorks, value: pubWorks.length },
   ];
 
   return (
     <div>
-      {/* Hero Banner */}
-      <section className="bg-[#0F2B5B] text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+      {/* Modern Architectural Navy Hero */}
+      <section className="gp-hero-surface text-white relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
           <div className="lg:col-span-7 flex flex-col justify-center">
-            <p className="text-xs font-medium tracking-wide text-[#86EFAC]">
+            <p className="gp-animate-in text-xs font-semibold tracking-wider text-[#86EFAC]">
               {t.home.heroKicker}
+              {settings.establishment_date ? ` · Est. ${settings.establishment_date}` : ''}
             </p>
-            <h1 className="mt-2.5 text-3xl sm:text-4xl lg:text-[2.75rem] font-bold leading-tight tracking-tight text-balance">
+            <h1 className="gp-animate-in gp-delay-1 mt-3 text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.14] tracking-tight text-balance">
               {language === 'mr'
                 ? `${t.home.heroTitlePrefix} ${gpName}`
                 : `${gpName} ${t.home.heroTitlePrefix}`}
             </h1>
-            <p className="mt-2 text-sm sm:text-base text-slate-200 font-medium">
+            <p className="gp-animate-in gp-delay-2 mt-3 text-sm sm:text-base text-slate-200 font-medium">
               {t.talukaLabel}: {settings.taluka} · {t.districtLabel}: {settings.district} · {settings.state}
+              {settings.pin_code ? ` · ${settings.pin_code}` : ''}
             </p>
-            <p className="mt-4 text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">
+            <p className="gp-animate-in gp-delay-3 mt-4 text-sm sm:text-base text-slate-200/90 leading-relaxed max-w-2xl">
               {aboutSummary || t.home.heroSubtitle}
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="gp-animate-in gp-delay-4 mt-8 flex flex-wrap items-center gap-3">
               <Link
                 to="/notices"
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold bg-[#1B6B3A] hover:bg-[#15572f] text-white rounded transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold bg-[#1B6B3A] hover:bg-[#15572f] text-white rounded-md shadow-sm transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap"
               >
                 {t.home.primaryCta}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
-                to="/village-profile"
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold border border-white/40 text-white hover:bg-white/10 rounded transition-colors whitespace-nowrap"
+                to="/staff"
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold border border-white/35 bg-white/5 hover:bg-white/15 text-white rounded-md transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap"
               >
-                {t.home.secondaryCta}
+                {t.nav.staff}
               </Link>
             </div>
           </div>
 
-          <div className="lg:col-span-5 flex items-stretch">
+          <div className="lg:col-span-5 flex items-stretch gp-animate-in gp-delay-2">
             {safeUrl(settings.hero_image_url) ? (
-              <div className="w-full overflow-hidden rounded-md border border-white/20 bg-[#0A1F42]">
+              <div className="w-full overflow-hidden rounded-xl border border-white/20 bg-[#091D3F] shadow-xl">
                 <img
                   src={safeUrl(settings.hero_image_url)!}
                   alt={`${gpName} ${t.gramPanchayatLabel}`}
                   referrerPolicy="no-referrer"
-                  className="h-full w-full min-h-[220px] object-cover"
+                  className="h-full w-full min-h-[250px] object-cover"
                 />
               </div>
             ) : (
-              <div className="w-full min-h-[220px] rounded-md border border-white/20 bg-[#0A1F42] p-6 sm:p-8 flex flex-col justify-between">
-                <div className="flex items-center justify-between border-b border-white/15 pb-4">
-                  <span className="text-xs font-medium text-slate-300">{t.officialPortal}</span>
-                  <span className="text-xs font-mono text-[#86EFAC] tabular-nums">{settings.pin_code || settings.taluka}</span>
+              <div className="w-full min-h-[260px] rounded-xl border border-white/15 bg-white text-slate-900 p-7 sm:p-8 shadow-2xl flex flex-col justify-between items-center text-center">
+                <div className="w-full flex items-center justify-between text-xs text-slate-500 border-b border-slate-100 pb-3">
+                  <span>{t.officialPortal}</span>
+                  <span className="font-mono text-[#1B6B3A] font-medium tabular-nums">
+                    {settings.pin_code || '421302'}
+                  </span>
                 </div>
-                <div className="py-6">
-                  <p className="text-sm font-semibold text-white">{gpName} {t.gramPanchayatLabel}</p>
-                  <p className="mt-2 text-xs text-slate-300 leading-relaxed">
-                    {t.home.officialPhotoPending}
+
+                <div className="py-5 flex flex-col items-center gp-float-gentle">
+                  <CivicEmblem
+                    logoUrl={settings.logo_url}
+                    size="xl"
+                    alt={`${gpName} ${t.gramPanchayatLabel}`}
+                  />
+                  <p className="mt-3 text-base font-bold text-[#0F2B5B]">
+                    ग्रामपंचायत {settings.gp_name_mr || gpName}
+                  </p>
+                  <p className="mt-0.5 text-xs text-slate-500">
+                    {settings.taluka}, {settings.district}, {settings.state}
                   </p>
                 </div>
-                <div className="grid grid-cols-2 gap-4 border-t border-white/15 pt-4 text-xs">
+
+                <div className="w-full grid grid-cols-2 gap-4 border-t border-slate-100 pt-3.5 text-xs">
                   <div>
-                    <p className="text-slate-400">{t.talukaLabel}</p>
-                    <p className="font-semibold text-white mt-0.5">{settings.taluka}</p>
+                    <p className="text-slate-500">{language === 'mr' ? 'स्थापना दिनांक' : 'Established'}</p>
+                    <p className="font-semibold text-[#0F2B5B] mt-0.5 tabular-nums">
+                      {settings.establishment_date || '—'}
+                    </p>
                   </div>
                   <div>
-                    <p className="text-slate-400">{t.districtLabel}</p>
-                    <p className="font-semibold text-white mt-0.5">{settings.district}</p>
+                    <p className="text-slate-500">{language === 'mr' ? 'एकूण प्रभाग' : 'Total Wards'}</p>
+                    <p className="font-semibold text-[#1B6B3A] mt-0.5 tabular-nums">
+                      {pubWards.length > 0 ? pubWards.length : '—'}
+                    </p>
                   </div>
                 </div>
               </div>
@@ -216,55 +236,58 @@ export function HomePage() {
       </section>
 
       {/* Quick Access 4-card Strip */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-10" aria-label={t.home.quickAccessHeading}>
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-7 relative z-10" aria-label={t.home.quickAccessHeading}>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {quickAccess.map((item) => {
+          {quickAccess.map((item, idx) => {
             const Icon = item.icon;
             return (
-              <Link
-                key={item.to}
-                to={item.to}
-                className="bg-white border border-slate-200 rounded-md p-5 hover:border-[#0F2B5B]/50 transition-colors flex flex-col justify-between"
-              >
-                <div className="flex items-start gap-3.5">
-                  <div className={`h-10 w-10 rounded-full shrink-0 flex items-center justify-center ${item.tone}`}>
+              <Reveal key={item.to} delayMs={idx * 65}>
+                <Link
+                  to={item.to}
+                  className="gp-card gp-card-interactive h-full p-5 flex items-start gap-3.5 group"
+                >
+                  <div
+                    className={`h-11 w-11 rounded-lg shrink-0 flex items-center justify-center transition-transform duration-200 group-hover:scale-110 ${item.tone}`}
+                  >
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
-                    <h2 className="text-sm font-semibold text-slate-900">{item.title}</h2>
+                    <h2 className="text-sm font-semibold text-slate-900 group-hover:text-[#0F2B5B] transition-colors">
+                      {item.title}
+                    </h2>
                     <p className="mt-1 text-xs text-slate-600 leading-relaxed">{item.desc}</p>
                   </div>
-                </div>
-              </Link>
+                </Link>
+              </Reveal>
             );
           })}
         </div>
       </section>
 
-      {/* Published Portal Metrics Row */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10" aria-labelledby="metrics-heading">
-        <div className="bg-white border border-slate-200 rounded-md px-6 py-7">
-          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-5 border-b border-slate-200">
+      {/* Published Portal Metrics Row with Animated Counters */}
+      <Reveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
+        <div className="gp-card px-6 py-8">
+          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-5 border-b border-slate-100">
             <h2 id="metrics-heading" className="text-base font-semibold text-slate-900">
               {t.home.metricsHeading}
             </h2>
             <p className="text-xs text-slate-500">{t.home.metricsSub}</p>
           </div>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-y-6 lg:divide-x divide-slate-200 pt-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-y-6 lg:divide-x divide-slate-200 pt-7">
             {metrics.map((m) => (
               <div key={m.label} className="text-center px-4">
-                <p className="text-3xl font-bold text-[#0F2B5B] tabular-nums">
-                  {m.value > 0 ? m.value : '—'}
+                <p className="text-3xl sm:text-4xl font-bold text-[#0F2B5B] tabular-nums">
+                  <AnimatedNumber value={m.value} />
                 </p>
                 <p className="mt-1.5 text-xs font-medium text-slate-600">{m.label}</p>
               </div>
             ))}
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* Leadership Highlight */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12" aria-labelledby="leadership-heading">
+      <Reveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-14">
         <div className="flex items-end justify-between gap-4 mb-5">
           <h2 id="leadership-heading" className="text-xl sm:text-2xl font-bold text-[#0F2B5B]">
             {t.home.leadershipHeading}
@@ -277,17 +300,14 @@ export function HomePage() {
         {leadership.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {leadership.map((member) => (
-              <div
-                key={member.id}
-                className="bg-white border border-slate-200 rounded-md p-5 flex items-center gap-4"
-              >
+              <div key={member.id} className="gp-card gp-card-interactive p-5 flex items-center gap-4">
                 <div className="w-24 shrink-0">
                   <ImageSlot
                     src={member.photo_url}
                     alt={localizedText(language, member.name_en, member.name_mr)}
                     aspect="square"
                     variant="person"
-                    className="rounded"
+                    className="rounded-lg"
                   />
                 </div>
                 <div className="min-w-0">
@@ -297,6 +317,9 @@ export function HomePage() {
                   <h3 className="mt-1 text-base font-bold text-slate-900 truncate">
                     {localizedText(language, member.name_en, member.name_mr)}
                   </h3>
+                  {member.name_mr && language === 'en' && (
+                    <p className="text-xs text-slate-500 mt-0.5">{member.name_mr}</p>
+                  )}
                   {member.ward_number != null && (
                     <p className="mt-1 text-xs text-slate-500 tabular-nums">
                       {t.common.ward} {member.ward_number}
@@ -310,14 +333,9 @@ export function HomePage() {
             ))}
           </div>
         ) : (
-          <div className="bg-white border border-slate-200 rounded-md p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center gap-6">
+          <div className="gp-card p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center gap-6">
             <div className="w-28 shrink-0">
-              <ImageSlot
-                alt={t.home.leadershipHeading}
-                aspect="square"
-                variant="person"
-                className="rounded"
-              />
+              <ImageSlot alt={t.home.leadershipHeading} aspect="square" variant="person" className="rounded-lg" />
             </div>
             <div className="min-w-0">
               <h3 className="text-base font-semibold text-slate-900">{t.common.awaitingUpdateTitle}</h3>
@@ -327,19 +345,29 @@ export function HomePage() {
             </div>
           </div>
         )}
-      </section>
+      </Reveal>
 
       {/* About Split Section */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-14" aria-labelledby="about-heading">
-        <div className="bg-white border border-slate-200 rounded-md p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <Reveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-14">
+        <div className="gp-card p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-5">
-            <ImageSlot
-              src={settings.hero_image_url}
-              alt={`${gpName} ${t.gramPanchayatLabel}`}
-              aspect="landscape"
-              fallbackLabel={t.home.officialPhotoPending}
-              className="rounded"
-            />
+            {settings.hero_image_url ? (
+              <ImageSlot
+                src={settings.hero_image_url}
+                alt={`${gpName} ${t.gramPanchayatLabel}`}
+                aspect="landscape"
+                fallbackLabel={t.home.officialPhotoPending}
+                className="rounded-lg"
+              />
+            ) : (
+              <div className="bg-slate-50 border border-slate-200/80 rounded-lg p-5 flex items-center justify-center min-h-[190px]">
+                <img
+                  src="/assets/aistudio/image_bc39f7d4.png"
+                  alt="ग्रामपंचायत गुंदवली अधिकृत नामफलक"
+                  className="w-full h-auto object-contain"
+                />
+              </div>
+            )}
           </div>
           <div className="lg:col-span-7">
             <h2 id="about-heading" className="text-xl sm:text-2xl font-bold text-[#0F2B5B]">
@@ -348,67 +376,74 @@ export function HomePage() {
             <p className="mt-3 text-sm sm:text-base text-slate-700 leading-relaxed">
               {aboutSummary || t.home.aboutEmpty}
             </p>
-            <div className="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-4 border-t border-slate-200 pt-5 text-xs">
+            <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 gap-4 border-t border-slate-100 pt-5 text-xs">
               <div>
-                <p className="text-slate-500">{t.talukaLabel}</p>
-                <p className="font-semibold text-slate-900 mt-0.5">{settings.taluka}</p>
+                <p className="text-slate-500">{language === 'mr' ? 'स्थापना दिनांक' : 'Established'}</p>
+                <p className="font-semibold text-slate-900 mt-0.5 tabular-nums">
+                  {settings.establishment_date || '—'}
+                </p>
               </div>
               <div>
-                <p className="text-slate-500">{t.districtLabel}</p>
-                <p className="font-semibold text-slate-900 mt-0.5">{settings.district}</p>
+                <p className="text-slate-500">{language === 'mr' ? 'एकूण लोकसंख्या' : 'Total Population'}</p>
+                <p className="font-semibold text-slate-900 mt-0.5 tabular-nums">
+                  {settings.population_total != null ? settings.population_total.toLocaleString('en-IN') : '—'}
+                </p>
               </div>
               <div>
-                <p className="text-slate-500">{t.common.lgdCode}</p>
-                <p className="font-semibold text-slate-900 mt-0.5 tabular-nums">{settings.lgd_code || '—'}</p>
+                <p className="text-slate-500">{t.common.pinCode}</p>
+                <p className="font-semibold text-slate-900 mt-0.5 tabular-nums">{settings.pin_code || '—'}</p>
               </div>
             </div>
             <Link
               to="/about"
-              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#0F2B5B] hover:text-[#1B6B3A] transition-colors"
+              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#0F2B5B] hover:text-[#1B6B3A] transition-colors group"
             >
               {t.home.readMore}
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
             </Link>
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* Public Information Directory (8 numbered cards matching approved pages) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-14" aria-labelledby="directory-heading">
-        <div className="text-center max-w-2xl mx-auto mb-8">
+        <Reveal className="text-center max-w-2xl mx-auto mb-8">
           <h2 id="directory-heading" className="text-xl sm:text-2xl font-bold text-[#0F2B5B]">
             {t.home.directoryHeading}
           </h2>
           <p className="mt-2 text-sm text-slate-600">{t.home.directorySub}</p>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {directoryCards.map((card) => {
+          {directoryCards.map((card, idx) => {
             const Icon = card.icon;
             return (
-              <Link
-                key={card.to}
-                to={card.to}
-                className="bg-white border border-slate-200 rounded-md p-5 hover:border-[#0F2B5B]/50 transition-colors flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="h-9 w-9 rounded bg-slate-100 text-[#0F2B5B] flex items-center justify-center">
-                      <Icon className="h-4 w-4" aria-hidden="true" />
+              <Reveal key={card.to} delayMs={idx * 45}>
+                <Link
+                  to={card.to}
+                  className="gp-card gp-card-interactive h-full p-5 flex flex-col justify-between group"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="h-10 w-10 rounded-lg bg-slate-100 text-[#0F2B5B] flex items-center justify-center transition-colors duration-200 group-hover:bg-[#0F2B5B] group-hover:text-white">
+                        <Icon className="h-4 w-4" aria-hidden="true" />
+                      </div>
+                      <span className="text-xs font-mono text-slate-400 tabular-nums">{card.num}</span>
                     </div>
-                    <span className="text-xs font-mono text-slate-400 tabular-nums">{card.num}</span>
+                    <h3 className="text-sm font-semibold text-slate-900 group-hover:text-[#0F2B5B] transition-colors">
+                      {card.title}
+                    </h3>
+                    <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">{card.desc}</p>
                   </div>
-                  <h3 className="text-sm font-semibold text-slate-900">{card.title}</h3>
-                  <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">{card.desc}</p>
-                </div>
-              </Link>
+                </Link>
+              </Reveal>
             );
           })}
         </div>
       </section>
 
       {/* Latest Notices & Announcements Split */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-14" aria-labelledby="notices-heading">
+      <Reveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-14">
         <div className="flex items-end justify-between gap-4 mb-5">
           <h2 id="notices-heading" className="text-xl sm:text-2xl font-bold text-[#0F2B5B]">
             {t.home.noticesHeading}
@@ -419,14 +454,14 @@ export function HomePage() {
         </div>
 
         {pubNotices.length === 0 ? (
-          <div className="bg-white border border-slate-200 rounded-md px-6 py-10 text-center">
+          <div className="gp-card px-6 py-10 text-center">
             <Megaphone className="mx-auto h-6 w-6 text-slate-400" aria-hidden="true" />
             <p className="mt-3 text-sm text-slate-600">{t.home.noticesEmpty}</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
             {featuredNotice && (
-              <article className="lg:col-span-6 bg-[#0F2B5B] text-white rounded-md p-6 sm:p-8 flex flex-col justify-between">
+              <article className="lg:col-span-6 gp-hero-surface text-white rounded-xl p-6 sm:p-8 flex flex-col justify-between shadow-sm">
                 <div>
                   <div className="flex items-center gap-2 text-xs text-[#86EFAC]">
                     <span>{NOTICE_CATEGORY_LABELS[featuredNotice.category][language]}</span>
@@ -448,7 +483,7 @@ export function HomePage() {
                       href={safeUrl(featuredNotice.pdf_url)!}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold bg-white text-[#0F2B5B] rounded hover:bg-slate-100 transition-colors"
+                      className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold bg-white text-[#0F2B5B] rounded-md hover:bg-slate-100 transition-colors"
                     >
                       <FileText className="h-3.5 w-3.5" aria-hidden="true" />
                       {t.common.openPdf}
@@ -461,14 +496,14 @@ export function HomePage() {
               </article>
             )}
 
-            <div className="lg:col-span-6 bg-white border border-slate-200 rounded-md divide-y divide-slate-200 flex flex-col justify-between">
+            <div className="lg:col-span-6 gp-card divide-y divide-slate-100 flex flex-col justify-between overflow-hidden">
               {recentNotices.length === 0 ? (
                 <div className="p-6 text-sm text-slate-600 flex-1 flex items-center justify-center">
                   {t.home.viewAllNotices}
                 </div>
               ) : (
                 recentNotices.map((notice) => (
-                  <article key={notice.id} className="p-5 flex items-start justify-between gap-4">
+                  <article key={notice.id} className="p-5 flex items-start justify-between gap-4 hover:bg-slate-50/70 transition-colors">
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 text-xs text-slate-500">
                         <span className="font-medium text-[#1B6B3A]">
@@ -498,10 +533,10 @@ export function HomePage() {
             </div>
           </div>
         )}
-      </section>
+      </Reveal>
 
       {/* Gallery Preview */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-14" aria-labelledby="gallery-preview-heading">
+      <Reveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-14">
         <div className="flex items-end justify-between gap-4 mb-5">
           <h2 id="gallery-preview-heading" className="text-xl sm:text-2xl font-bold text-[#0F2B5B]">
             {t.home.galleryHeading}
@@ -512,7 +547,7 @@ export function HomePage() {
         </div>
 
         {previewPhotos.length === 0 ? (
-          <div className="bg-white border border-slate-200 rounded-md px-6 py-8 text-center">
+          <div className="gp-card px-6 py-8 text-center">
             <Images className="mx-auto h-6 w-6 text-slate-400" aria-hidden="true" />
             <p className="mt-3 text-sm text-slate-600 max-w-xl mx-auto leading-relaxed">
               {t.home.galleryEmpty}
@@ -524,13 +559,16 @@ export function HomePage() {
               <Link
                 key={photo.id}
                 to="/gallery"
-                className="bg-white border border-slate-200 rounded-md overflow-hidden hover:border-[#0F2B5B]/50 transition-colors"
+                className="gp-card gp-card-interactive overflow-hidden group"
               >
-                <ImageSlot
-                  src={photo.image_url}
-                  alt={localizedText(language, photo.title_en, photo.title_mr)}
-                  aspect="landscape"
-                />
+                <div className="overflow-hidden">
+                  <ImageSlot
+                    src={photo.image_url}
+                    alt={localizedText(language, photo.title_en, photo.title_mr)}
+                    aspect="landscape"
+                    className="transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
                 <div className="p-3.5">
                   <p className="text-sm font-medium text-slate-900 truncate">
                     {localizedText(language, photo.title_en, photo.title_mr)}
@@ -543,18 +581,18 @@ export function HomePage() {
             ))}
           </div>
         )}
-      </section>
+      </Reveal>
 
-      {/* Office Contact Strip (Links to 9th public page: Contact Us) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-14">
-        <div className="bg-white border border-slate-200 rounded-md p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      {/* Office Contact Strip */}
+      <Reveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-14">
+        <div className="gp-card p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-start gap-4">
-            <div className="h-11 w-11 rounded-full bg-slate-100 text-[#0F2B5B] flex items-center justify-center shrink-0">
+            <div className="h-12 w-12 rounded-xl bg-slate-100 text-[#0F2B5B] flex items-center justify-center shrink-0">
               <Phone className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>
               <h2 className="text-lg font-bold text-slate-900">{t.home.contactStripTitle}</h2>
-              <p className="mt-1 text-sm text-slate-600">
+              <p className="mt-1 text-sm text-slate-600 max-w-2xl">
                 {localizedText(language, settings.office_address_en, settings.office_address_mr) ||
                   `${t.talukaLabel}: ${settings.taluka}, ${t.districtLabel}: ${settings.district}, ${settings.state}`}
               </p>
@@ -569,13 +607,13 @@ export function HomePage() {
           </div>
           <Link
             to="/contact"
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold bg-[#0F2B5B] hover:bg-[#0A1F42] text-white rounded transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold bg-[#0F2B5B] hover:bg-[#091D3F] text-white rounded-md transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap shrink-0"
           >
             {t.home.contactStripCta}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
-      </section>
+      </Reveal>
     </div>
   );
 }

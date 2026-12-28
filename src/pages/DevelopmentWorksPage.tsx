@@ -63,7 +63,7 @@ export function DevelopmentWorksPage() {
                   const pdfHref = safeUrl(work.pdf_url);
                   const hasPhotos = Boolean(safeUrl(work.before_photo_url) || safeUrl(work.after_photo_url));
                   return (
-                    <article key={work.id} className="bg-white border border-slate-200 rounded-md p-6">
+                    <article key={work.id} className="gp-card gp-card-interactive p-6">
                       <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">

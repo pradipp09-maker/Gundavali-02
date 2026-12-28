@@ -1,7 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import {
-  DEFAULT_SITE_SETTINGS,
   PROJECT_ID,
   type AdminUser,
   type DevelopmentWork,
@@ -15,6 +14,12 @@ import {
   type StaffEmployee,
   type Ward,
 } from '../types/database';
+import {
+  VERIFIED_MEMBERS,
+  VERIFIED_SITE_SETTINGS,
+  VERIFIED_STAFF,
+  VERIFIED_WARDS,
+} from '../data/verifiedRecords';
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
 
 interface AppContextValue {
@@ -60,10 +65,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const [loading, setLoading] = useState<boolean>(isSupabaseConfigured);
   const [dataError, setDataError] = useState<string | null>(null);
-  const [settings, setSettings] = useState<SiteSettings>(DEFAULT_SITE_SETTINGS);
-  const [wards, setWards] = useState<Ward[]>([]);
-  const [members, setMembers] = useState<ElectedMember[]>([]);
-  const [staff, setStaff] = useState<StaffEmployee[]>([]);
+  const [settings, setSettings] = useState<SiteSettings>(VERIFIED_SITE_SETTINGS);
+  const [wards, setWards] = useState<Ward[]>(VERIFIED_WARDS);
+  const [members, setMembers] = useState<ElectedMember[]>(VERIFIED_MEMBERS);
+  const [staff, setStaff] = useState<StaffEmployee[]>(VERIFIED_STAFF);
   const [gallery, setGallery] = useState<GalleryPhoto[]>([]);
   const [notices, setNotices] = useState<Notice[]>([]);
   const [works, setWorks] = useState<DevelopmentWork[]>([]);
@@ -141,14 +146,31 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       if (settingsRes.data) {
         const raw = settingsRes.data as Partial<SiteSettings>;
         setSettings({
-          ...DEFAULT_SITE_SETTINGS,
+          ...VERIFIED_SITE_SETTINGS,
           ...raw,
+          establishment_date: raw.establishment_date || VERIFIED_SITE_SETTINGS.establishment_date,
+          facebook_url: raw.facebook_url || VERIFIED_SITE_SETTINGS.facebook_url,
+          twitter_url: raw.twitter_url || VERIFIED_SITE_SETTINGS.twitter_url,
+          instagram_url: raw.instagram_url || VERIFIED_SITE_SETTINGS.instagram_url,
+          youtube_url: raw.youtube_url || VERIFIED_SITE_SETTINGS.youtube_url,
           facilities_json: Array.isArray(raw.facilities_json) ? raw.facilities_json : [],
         });
       }
-      setWards((wardsRes.data as Ward[] | null) ?? []);
-      setMembers((membersRes.data as ElectedMember[] | null) ?? []);
-      setStaff((staffRes.data as StaffEmployee[] | null) ?? []);
+      if (wardsRes.data && wardsRes.data.length > 0) {
+        setWards(wardsRes.data as Ward[]);
+      } else if (!wardsRes.error) {
+        setWards(VERIFIED_WARDS);
+      }
+      if (membersRes.data && membersRes.data.length > 0) {
+        setMembers(membersRes.data as ElectedMember[]);
+      } else if (!membersRes.error) {
+        setMembers(VERIFIED_MEMBERS);
+      }
+      if (staffRes.data && staffRes.data.length > 0) {
+        setStaff(staffRes.data as StaffEmployee[]);
+      } else if (!staffRes.error) {
+        setStaff(VERIFIED_STAFF);
+      }
       setGallery((galleryRes.data as GalleryPhoto[] | null) ?? []);
       setNotices((noticesRes.data as Notice[] | null) ?? []);
       setWorks((worksRes.data as DevelopmentWork[] | null) ?? []);

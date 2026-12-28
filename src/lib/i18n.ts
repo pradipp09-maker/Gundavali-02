@@ -171,7 +171,12 @@ export const COPY = {
     footer: {
       aboutCol: 'Gram Panchayat Portal',
       linksCol: 'Information Pages',
+      usefulLinks: 'Useful Links',
       contactCol: 'Office Information',
+      ownedBy: 'Content Owned by',
+      followUs: 'Follow Us',
+      socialLinkSoon: 'Official social link not added yet',
+      backToTop: 'Back to top',
       disclaimer:
         'All official content, documents, and photographs on this portal are maintained exclusively by the respective Gram Panchayat administration.',
       projectIdLabel: 'Client Project ID',
@@ -269,7 +274,12 @@ export const COPY = {
     footer: {
       aboutCol: 'ग्रामपंचायत पोर्टल',
       linksCol: 'माहिती पृष्ठे',
+      usefulLinks: 'उपयुक्त दुवे',
       contactCol: 'कार्यालय माहिती',
+      ownedBy: 'मालकीची सामग्री',
+      followUs: 'आमचे अनुसरण करा',
+      socialLinkSoon: 'अधिकृत लिंक अद्याप जोडलेली नाही',
+      backToTop: 'वर जा',
       disclaimer:
         'या पोर्टलवरील सर्व अधिकृत मजकूर, कागदपत्रे आणि छायाचित्रे संबंधित ग्रामपंचायत प्रशासनाद्वारे स्वतंत्रपणे व्यवस्थापित केली जातात.',
       projectIdLabel: 'प्रकल्प आयडी',

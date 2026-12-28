@@ -72,11 +72,11 @@ export function NoticesPage() {
             {filtered.length === 0 ? (
               <EmptyStateCard />
             ) : (
-              <div className="bg-white border border-slate-200 rounded-md divide-y divide-slate-200">
+              <div className="gp-card divide-y divide-slate-100 overflow-hidden">
                 {filtered.map((notice) => {
                   const pdfHref = safeUrl(notice.pdf_url);
                   return (
-                    <article key={notice.id} className="p-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                    <article key={notice.id} className="p-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4 hover:bg-slate-50/70 transition-colors">
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
                           <span className="font-semibold text-[#1B6B3A]">

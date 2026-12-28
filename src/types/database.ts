@@ -56,6 +56,7 @@ export interface SiteSettings {
   taluka: string;
   district: string;
   state: string;
+  establishment_date: string | null;
   lgd_code: string | null;
   census_code: string | null;
   pin_code: string | null;
@@ -89,6 +90,10 @@ export interface SiteSettings {
   phone_secondary: string | null;
   official_email: string | null;
   map_url: string | null;
+  facebook_url: string | null;
+  twitter_url: string | null;
+  instagram_url: string | null;
+  youtube_url: string | null;
   updated_at?: string;
 }
 
@@ -98,6 +103,7 @@ export interface Ward {
   ward_number: number;
   name_en: string;
   name_mr: string | null;
+  population: number | null;
   area_description_en: string | null;
   area_description_mr: string | null;
   reservation_category_en: string | null;
@@ -237,6 +243,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   taluka: 'Bhiwandi',
   district: 'Thane',
   state: 'Maharashtra',
+  establishment_date: null,
   lgd_code: null,
   census_code: null,
   pin_code: null,
@@ -270,4 +277,8 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   phone_secondary: null,
   official_email: null,
   map_url: null,
+  facebook_url: null,
+  twitter_url: null,
+  instagram_url: null,
+  youtube_url: null,
 };

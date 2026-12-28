@@ -59,7 +59,7 @@ export function VillageProfilePage() {
               <section>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {stats.map((s) => (
-                    <div key={s.label} className="bg-white border border-slate-200 rounded-md p-5">
+                    <div key={s.label} className="gp-card gp-card-interactive p-5">
                       <p className="text-xs font-medium text-slate-500">{s.label}</p>
                       <p className="mt-2 text-2xl font-bold text-[#0F2B5B] tabular-nums">
                         {s.value ?? '—'}

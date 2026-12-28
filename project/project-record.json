@@ -21,15 +21,31 @@
   "client": {
     "type": "Gram Panchayat",
     "nameEn": "Gundavali",
-    "nameMr": null,
+    "nameMr": "गुंदवली",
+    "officialTitleEn": "GRAMPANCHAYAT GUNDAVALI",
+    "officialTitleMr": "ग्रामपंचायत गुंदवली",
+    "establishmentDate": "01.04.1977",
     "taluka": "Bhiwandi",
     "district": "Thane",
     "state": "Maharashtra",
     "lgdCode": null,
     "censusCode": null,
-    "pinCode": null,
-    "officeAddressEn": null,
-    "officeAddressMr": null,
+    "pinCode": "421302",
+    "totalPopulation": 2926,
+    "totalWards": 3,
+    "wardPopulations": { "ward1": 871, "ward2": 1179, "ward3": 876 },
+    "officeAddressEn": "GRAMPANCHAYAT GUNDAVALI, NR. KRISHNA COMPLEX, AT GUNDAVALI, PO. KALHER, TALUKA BHIWANDI, DIST. THANE, PIN: 421302",
+    "officeAddressMr": "ग्रामपंचायत गुंदवली, कृष्णा कंपाऊंड जवळ, मु. गुंदवली, पो. काल्हेर, ता. भिवंडी, जि. ठाणे - ४२१३०२",
+    "officialEmail": "grampanchayat.gundavali@gmail.com",
+    "gramPanchayatAdhikari": {
+      "name": "Kailas Lahu Patil",
+      "designation": "Grampanchayat Adhikari (Gram Sevak)",
+      "phone": "9881333970"
+    },
+    "prashasak": {
+      "name": "Sankhe Madam",
+      "designation": "Prashasak (Krushi Vibhag, Bhiwandi)"
+    },
     "existingWebsiteUrl": null
   },
   "duplicateCheck": {
@@ -38,9 +54,26 @@
     "result": "NO_DUPLICATE_FOUND",
     "notes": "No prior project record or client references for Gundavali (or any other Gram Panchayat) were found in this workspace. External systems (agency tracker, GitHub org, Supabase projects) cannot be queried from this workspace and must be confirmed manually before infrastructure creation."
   },
-  "availableOfficialInformation": [],
+  "availableOfficialInformation": [
+    "Official Marathi name (गुंदवली / ग्रामपंचायत गुंदवली) from uploaded logo banner",
+    "Establishment date: 01.04.1977",
+    "Total wards: 3 (Ward 1: 871, Ward 2: 1179, Ward 3: 876; sum = 2926 matches total population)",
+    "Prashasak: Sankhe Madam (Krushi Vibhag, Bhiwandi)",
+    "Grampanchayat Adhikari (Gram Sevak): Kailas Lahu Patil — 9881333970",
+    "Official email: grampanchayat.gundavali@gmail.com",
+    "20 staff records transcribed from uploaded image (Row 20 designation blank; Row 21 crossed out & excluded)"
+  ],
+  "verificationNotes": [
+    "Address discrepancy: English text states 'NR. KRISHNA COMPLEX', while uploaded Marathi banner states 'कृष्णा कंपाऊंड जवळ' (Near Krishna Compound). Confirm which spelling is official.",
+    "Row 20 (रितेश संजय भोईर / 7066387171) has a blank designation cell in the uploaded staff sheet.",
+    "Row 21 in the uploaded staff sheet is crossed out with blue marker and excluded."
+  ],
   "availableAssets": {
-    "clientPhotographs": [],
+    "clientPhotographs": [
+      "/assets/aistudio/image_bc39f7d4.png",
+      "/assets/aistudio/gundavali_logo_emblem.png",
+      "/assets/aistudio/image_db0e4309.png"
+    ],
     "clientPdfDocuments": [],
     "referenceFilesOnly": [
       {
