@@ -173,9 +173,12 @@ export function AdminLoginPage() {
               <Lock className="h-5 w-5" aria-hidden="true" />
               <h1 className="text-xl font-bold">Administrator Sign In</h1>
             </div>
+
             <p className="mt-2 text-xs text-slate-600 leading-relaxed">
-              Authorized administrators only. Access is enforced by Supabase Authentication and row-level security for project <span className="font-mono">{PROJECT_ID}</span>.
+              This is a secure login area for authorized Gram Panchayat administrators only.
+              Please sign in using your registered administrator credentials.
             </p>
+
 
             {error && (
               <div className="mt-4 bg-red-50 border border-red-200 text-red-800 rounded px-3.5 py-2.5 text-xs">
